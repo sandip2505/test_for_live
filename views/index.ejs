@@ -1,11 +1,162 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon - <%= title %></title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #0f0f23;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+      }
+
+      .container {
+        text-align: center;
+        max-width: 500px;
+        padding: 60px 30px;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+        color: #a0a0a0;
+        margin-bottom: 60px;
+        font-weight: 400;
+      }
+
+      .countdown {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        margin-bottom: 40px;
+      }
+
+      .time-unit {
+        background: #1a1a2e;
+        border: 1px solid #2a2a3e;
+        padding: 24px 16px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .time-unit:hover {
+        border-color: #4a4a5e;
+        transform: translateY(-2px);
+      }
+
+      .time-unit .number {
+        font-size: 2.5rem;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 8px;
+        color: #ffffff;
+      }
+
+      .time-unit .label {
+        font-size: 0.875rem;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 500;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 40px 20px;
+        }
+        
+        h1 {
+          font-size: 2.5rem;
+        }
+        
+        .countdown {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+        }
+        
+        .time-unit {
+          padding: 20px 12px;
+        }
+        
+        .time-unit .number {
+          font-size: 2rem;
+        }
+      }
+    </style>
   </head>
   <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
+    <div class="container">
+      <h1>Coming Soon</h1>
+      <p class="subtitle">Something amazing is on the way</p>
+      
+      <div class="countdown">
+        <div class="time-unit">
+          <span class="number" id="days">30</span>
+          <span class="label">Days</span>
+        </div>
+        <div class="time-unit">
+          <span class="number" id="hours">12</span>
+          <span class="label">Hours</span>
+        </div>
+        <div class="time-unit">
+          <span class="number" id="minutes">45</span>
+          <span class="label">Minutes</span>
+        </div>
+        <div class="time-unit">
+          <span class="number" id="seconds">30</span>
+          <span class="label">Seconds</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Set launch date to 30 days from now
+      const launchDate = new Date();
+      launchDate.setDate(launchDate.getDate() + 30);
+      
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = launchDate.getTime() - now;
+
+        if (distance < 0) {
+          document.getElementById("days").innerHTML = "0";
+          document.getElementById("hours").innerHTML = "0";
+          document.getElementById("minutes").innerHTML = "0";
+          document.getElementById("seconds").innerHTML = "0";
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerHTML = days;
+        document.getElementById("hours").innerHTML = hours;
+        document.getElementById("minutes").innerHTML = minutes;
+        document.getElementById("seconds").innerHTML = seconds;
+      }
+
+      // Start the countdown immediately
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    </script>
   </body>
 </html>
